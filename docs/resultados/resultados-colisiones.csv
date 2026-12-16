@@ -1,0 +1,7 @@
+﻿claves,dispersion,capacidad,capacidad_prima,cantidad,cubetas_ocupadas,colisiones,cadena_maxima,iteraciones_exitosa,iteraciones_fallida
+Aleatorias,División (k mod m),10000,no,10000,6336,3664,7,1.5050,0.9857
+Aleatorias,División (k mod m),10007,si,10000,6301,3699,7,1.5016,0.9816
+Aleatorias,Multiplicación (Knuth),10000,no,10000,6332,3668,6,1.4965,1.0112
+Múltiplos de 100,División (k mod m),10000,no,10000,100,9900,100,50.5000,100.0000
+Múltiplos de 100,División (k mod m),10007,si,10000,10000,0,1,1.0000,0.9993
+Múltiplos de 100,Multiplicación (Knuth),10000,no,10000,4677,5323,4,1.7690,0.8324

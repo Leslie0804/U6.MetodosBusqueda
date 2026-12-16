@@ -1,0 +1,75 @@
+
+Búsquedas en arreglos
+---------------------
+Datos sin ordenar (secuencial):
+  Índice |           0           1           2           3           4           5           6           7           8
+  Valor  |          42          -7          15           0          99          15 -2147483648  2147483647           8
+Datos ordenados (secuencial con corte y binaria):
+  Índice |           0           1           2           3           4           5           6           7           8
+  Valor  | -2147483648          -7           0           8          15          15          42          99  2147483647
+[OK] Clave en la primera posición (42): las tres técnicas responden "está". Iteraciones: secuencial 1, con corte 7, binaria 2.
+[OK] Clave en la última posición (8): las tres técnicas responden "está". Iteraciones: secuencial 9, con corte 4, binaria 4.
+[OK] Clave repetida (15 aparece dos veces) (15): las tres técnicas responden "está". Iteraciones: secuencial 3, con corte 5, binaria 1.
+[OK] Clave menor que todas (-1000000): las tres técnicas responden "no está". Iteraciones: secuencial 9, con corte 2, binaria 3.
+[OK] Clave mayor que todas (salvo int.MaxValue) (1000000): las tres técnicas responden "no está". Iteraciones: secuencial 9, con corte 9, binaria 4.
+[OK] Clave entre dos valores existentes (50): las tres técnicas responden "no está". Iteraciones: secuencial 9, con corte 8, binaria 3.
+[OK] Extremo int.MinValue (-2147483648): las tres técnicas responden "está". Iteraciones: secuencial 7, con corte 1, binaria 3.
+[OK] Extremo int.MaxValue (2147483647): las tres técnicas responden "está". Iteraciones: secuencial 8, con corte 9, binaria 4.
+[OK] La secuencial devuelve la PRIMERA aparición de una clave repetida (posición 2).
+
+Arreglos vacío y de un elemento
+-------------------------------
+[OK] Binaria en arreglo vacío: no encuentra nada y hace 0 iteraciones.
+[OK] Secuencial en arreglo de un elemento: lo encuentra en la posición 0.
+
+Tabla hash con encadenamiento: claves que chocan
+------------------------------------------------
+  Encadenamiento | División (k mod m) | m = 11 | n = 4 | α = 0.36
+  Cubeta | Contenido
+  [   0] | (vacía)
+  [   1] | (vacía)
+  [   2] | (vacía)
+  [   3] | 36 -> 25 -> 14 -> 3 -> null
+  [   4] | (vacía)
+  [   5] | (vacía)
+  [   6] | (vacía)
+  [   7] | (vacía)
+  [   8] | (vacía)
+  [   9] | (vacía)
+  [  10] | (vacía)
+[OK] Las cuatro claves que chocan en la cubeta 3 se encuentran.
+[OK] Tras eliminar 14, se siguen encontrando 25 y 36 y ya no se encuentra 14.
+[OK] Insertar una clave repetida (3): rechazado con InvalidOperationException: La clave 3 ya existe en la tabla.
+
+Tabla hash con sondeo lineal: claves que chocan
+-----------------------------------------------
+  Sondeo lineal | División (k mod m) | m = 11 | n = 4 | α = 0.36
+  Cubeta | Contenido
+  [   0] | (vacía)
+  [   1] | (vacía)
+  [   2] | (vacía)
+  [   3] | 3   [casilla inicial h(k) = 3]
+  [   4] | 14   [casilla inicial h(k) = 3]
+  [   5] | 25   [casilla inicial h(k) = 3]
+  [   6] | 36   [casilla inicial h(k) = 3]
+  [   7] | (vacía)
+  [   8] | (vacía)
+  [   9] | (vacía)
+  [  10] | (vacía)
+[OK] Las cuatro claves que chocan en la cubeta 3 se encuentran.
+[OK] Tras eliminar 14, se siguen encontrando 25 y 36 y ya no se encuentra 14.
+[OK] Insertar una clave repetida (3): rechazado con InvalidOperationException: La clave 3 ya existe en la tabla.
+
+Crecimiento automático de la tabla
+----------------------------------
+[OK] Se insertaron 50 claves en una tabla que empezó con 5 casillas; creció a 97 y conserva todas (α = 0.52).
+
+Errores que el programa debe rechazar
+-------------------------------------
+[OK] Usar datos desordenados como si estuvieran ordenados: rechazado con InvalidOperationException: Los datos no están ordenados: en la posición 2 aparece 3 después de 5.
+[OK] Buscar en un arreglo nulo: rechazado con ArgumentNullException: El argumento 'datos' no puede ser nulo.
+[OK] Crear una tabla con 0 cubetas: rechazado con ArgumentOutOfRangeException: El valor de 'capacidadInicial' debe ser mayor o igual a 1.
+[OK] Sondeo lineal con factor de carga máximo 1: rechazado con ArgumentOutOfRangeException: En direccionamiento abierto el factor de carga máximo debe estar entre 0 y 1.
+[OK] Generar un conjunto de 0 datos: rechazado con ArgumentOutOfRangeException: El valor de 'cantidad' debe ser mayor o igual a 1.
+
+[OK] Verificaciones correctas: 23 de 23.
